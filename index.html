@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --text: #1a1a1a;
+      --card: #ffffff;
+      --accent: #0066ff;
+      --accent2: #00c6ff;
+      --gradient: linear-gradient(135deg, #0066ff, #00c6ff);
+      --glass: rgba(255, 255, 255, 0.25);
+    }
+
+    body.dark {
+      --bg: #0b0d10;
+      --text: #e6e6e6;
+      --card: #111418;
+      --accent: #4c8dff;
+      --accent2: #68d4ff;
+      --glass: rgba(255, 255, 255, 0.1);
+    }
+
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      background: var(--glass);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      z-index: 10;
+    }
+
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      color: var(--accent);
+    }
+
+    nav a {
+      margin-left: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.3s;
+    }
+    nav a:hover {color: var(--accent2);}
+
+    .toggle-btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: none;
+      font-size: 14px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 80px;
+      background: var(--gradient);
+      color: white;
+    }
+
+    .hero-text h2 {
+      font-size: 60px;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      max-width: 480px;
+      line-height: 1.7;
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 32px;
+      background: #fff;
+      color: var(--accent);
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn-primary:hover {transform: scale(1.07);}
+
+    .hero img {
+      width: 380px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    /* SECTION */
+    section {padding: 100px 80px;}
+    h2.section-title {
+      font-size: 38px;
+      margin-bottom: 40px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-box {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    /* PROJECTS */
+    .project-card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 16px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      transition: 0.3s;
+      border-left: 6px solid var(--accent);
+    }
+
+    .project-card:hover {transform: scale(1.02);} 
+
+    .project-card h3 {
+      font-size: 26px;
+      font-family: 'Montserrat';
+      margin-bottom: 12px;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 16px;
+      width: 380px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .send-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .send-btn:hover {background: var(--accent2);}    
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--accent);
+      color: #fff;
+      margin-top: 50px;
+    }
+  .profile-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.profile-logo {
+  width: 28px;
+  height: 28px;
+  filter: var(--logo-filter);
+}
+
+/* Light & Dark mode logo filters */
+.light .profile-logo {
+  filter: invert(0);
+}
+.dark .profile-logo {
+  filter: invert(1);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 style="color:white;">SHARVINI S</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="toggle-btn" onclick="toggleTheme()">Toggle Theme</button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h2>Hi, I'm an Engineering Student</h2>
+    <p>I build innovative software, electronics, and engineering solutions with modern technologies.</p>
+    <a class="btn-primary" href="#projects">Explore My Work</a>
+    <a class="btn-primary" href="https://drive.google.com/file/d/16XWdg5Ya88KdehVy-RSE2qxMTqY4WCvU/view?usp=drivesdk" download style="margin-left:15px;background:var(--accent);color:#fff;">Download Resume</a>
+  </div>
+  <img src="https://cdn.pixabay.com/photo/2016/11/29/04/14/adult-1868750_960_720.jpg" />
+</section>
+
+<section id="education">
+  <h2 class="section-title">Education</h2>
+  <div class="project-card">
+    <h3>Bachelor of Engineering</h3><br>
+    <p>K Ramakrishnan College Of Technology, Trichy <br><br> (2022–current) <br><br>CGPA: 8.19</p>
+  </div>
+  <div class="project-card">
+    <h3>Higher Secondary Education</h3><br>
+    <p>Sathya Saai Matriculation Higher Secondary School, Pasar <br><br>(2020–2022)<br><br>Percentage: 94.6%</p>
+  </div>
+  
+  <div class="project-card">
+    <h3> Secondary Education</h3><br>
+    <p>Sathya Saai Matriculation Higher Secondary School, Pasar <br><br>(2019–2020)<br><br>Percentage: 99.2%</p>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="project-card">
+    <h3>AI-Powered Authorized Area Monitoring and Alert System</h3><br>
+    <ul>
+	<li>Uses YOLOv8 real-time object detection to monitor authorized or restricted zones with high accuracy.</li><br>
+    <li>Identifies human presence and unauthorized intrusions, triggering instant alerts and event logging.</li><br>
+    <li>Provides live surveillance, automated notifications, and enhanced security for sensitive areas.</li><br>
+	</ul>
+  </div>
+  <div class="project-card">
+    <h3>Student Mental Health Detection using Machine Learning </h3><br>
+    <ul>
+	<li>Developed a machine learning model to analyze student behavioral and academic data for early mental-health risk detection.</li><br>
+    <li>Classified stress, anxiety, and depression levels using supervised learning algorithms with high prediction accuracy.</li><br>
+    <li>Provides actionable insights to support timely intervention and improve overall student well-being.</li><br>
+	</ul>
+  </div>
+  <div class="project-card">
+    <h3>Face Recogniton based on Attendance Monitoring System</h3><br>
+    <ul>
+	<li>Uses real-time facial recognition to automatically detect and record student or employee attendance with high accuracy.</li><br>
+    <li>Eliminates manual entry by matching faces against a pre-registered database using advanced ML models.</li><br>
+    <li>Provides secure, fast, and tamper-proof attendance records with live monitoring and automated logs.</li><br>
+	</ul>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-box">Java, C</div>
+    <div class="skill-box">HTML, CSS</div>
+    <div class="skill-box">Machine Learning</div>
+    <div class="skill-box">Digital Marketing</div>
+	<div class="skill-box">Artificial Intelligence</div>
+	<div class="skill-box">Excel - Microsoft</div>
+    <div class="skill-box">Word, PowerPoint</div>
+	<div class="skill-box">Computer Networks</div>
+	  
+  </div>
+</section>
+
+<section id="certifications">
+  <h2 class="section-title">Certifications</h2>
+  <div class="project-card">
+    <a href="https://drive.google.com/file/d/11CN4vkDbvU4uXldcI1gz6WvEW54PAFOz/view?usp=drivesdk" target="_blank"><h3>Microsoft - Azure Fundamentals</h3></a>
+  </div>
+  <div class="project-card">
+        <a href="https://drive.google.com/file/d/13-7V5xCVdkL8sDNCI26p_2nisJrY0muU/view?usp=drivesdk" target="_blank"><h3>NPTEL - Computer Networks and Protocol</h3></a>
+  </div>
+  <div class="project-card">
+       <a href="https://drive.google.com/file/d/1UjE2BkFO1m8eaKjwArlXh6qbOKjwa7nD/view?usp=drivesdk" target="_blank"><h3>AI-Empowered Tools workshop (SRM University)</h3></a>
+  </div>
+  <div class="project-card">
+       <a href="https://drive.google.com/file/d/1FfeuRSaFWGDk5udqAmsV4xwJrHXLZedM/view?usp=drivesdk" target="_blank"><h3>NPTEL - Organ Printing</h3></a>
+  </div>
+  <div class="project-card">
+       <a href="https://drive.google.com/file/d/1uUN2hF22g7lvYJC37TiOLXGS9t4o4nW2/view?usp=drivesdk" target="_blank"><h3>Microsft - Excel certification</h3></a>
+  </div>
+  <div class="project-card">
+       <a href="https://drive.google.com/file/d/1J9YfDy74toeVokJbejF6dnzT8xf7FD_B/view?usp=drivesdk" target="_blank"><h3>MASTeR - 2025 International conferance</h3></a>
+  </div>
+  <div class="project-card">
+       <a href="https://drive.google.com/file/d/1njOtHq83-PkWdtS_4ZEkXY9iHOgLISZH/view?usp=drivesdk" target="_blank"><h3>Introduction of Digital Marketing Fundamentals</h3></a>
+  </div>
+  
+</section>
+
+<section id="profiles">
+  <h2 class="section-title">Profiles</h2>
+  <div class="skills-grid">
+    <a class="skill-box profile-box" href="https://www.linkedin.com/in/sharvini-s/" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" class="profile-logo" alt="LinkedIn">
+      <span>LinkedIn</span>
+    </a>
+
+    <a class="skill-box profile-box" href="https://github.com/sharvini-ops" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" class="profile-logo" alt="GitHub">
+      <span>GitHub</span>
+    </a>
+
+    <a class="skill-box profile-box" href="https://leetcode.com/problemset/" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/leetcode.svg" class="profile-logo" alt="LeetCode">
+      <span>LeetCode</span>
+    </a>
+
+    <a class="skill-box profile-box" href="https://www.hackerrank.com/profile/santhsharvini7" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/hackerrank.svg" class="profile-logo" alt="HackerRank">
+      <span>HackerRank</span>
+    </a>
+      <a class="skill-box profile-box" href="https://www.codechef.com/users/crash_seren_45" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/codechef.svg" class="profile-logo" alt="CodeChef">
+      <span>CodeChef</span>
+    </a>
+
+    <a class="skill-box profile-box" href="https://www.skillrack.com/faces/resume.xhtml?id=420098&key=7be6b27f4933ed7a4e02a18efb181070368f7888" target="_blank">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23000000'/><text x='50' y='58' font-size='40' text-anchor='middle' fill='white' font-family='Montserrat'>SR</text></svg>" class="profile-logo" alt="Skillrack">
+      <span>SkillRack</span>
+    </a>
+  </div>
+</section>
+
+<section id="contact" style="height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+  <h2 class="section-title">Contact Me</h2>
+  <div class="contact-box" style="width:480px;">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Email Address">
+    <textarea rows="4" placeholder="Message..."></textarea>
+    <button class="send-btn">Send Message</button>
+  </div>
+</section>
+
+<footer>© 2025 EngineerX Portfolio</footer>
+
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+  }
+</script>
+
+</body>
+</html>
